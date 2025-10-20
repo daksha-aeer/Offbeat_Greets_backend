@@ -26,10 +26,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#08514A]`}
       >
-        <Navbar />
-        {children}
+        {/* Fixed full-height sidebar behind content */}
+        <div className="fixed top-0 left-0 h-full bg-[#FF7E1C] w-24 sm:w-28 md:w-32 z-0" />
+
+        {/* Main content wrapper with left padding to clear the sidebar */}
+        <div className="relative z-10 min-h-screen pl-24 sm:pl-28 md:pl-32">
+          <Navbar />
+          {children}
+        </div>
       </body>
     </html>
   );
