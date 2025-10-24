@@ -1,0 +1,12 @@
+{
+    "name": "Pepe Gift Card",
+    "description": "A special holiday card",
+    "image": "https://lavender-rare-trout-340.mypinata.cloud/ipfs/QmehFdHRLGex6mJReNX2393T49Gtqft4UJk5mJJoWGD96U",
+    "attributes": [
+      {
+        "trait_type": "Collection",
+        "value": "Holiday Cards"
+      }
+    ]
+  }
+  
