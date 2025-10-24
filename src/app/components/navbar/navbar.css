@@ -1,50 +1,92 @@
 /* src/app/components/navbar/navbar.css */
-
 .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.6rem 2rem; /* Reduced from 1rem to 0.6rem */
-    border-bottom: 1px solid #e5e7eb;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-    position: relative;
-    background-color: white;
-    z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #08514A; /* Matches home page background */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: fixed; /* Keep fixed positioning */
+  top: 0;
+  left: 0;
+  width: 100%; /* Full width */
+  z-index: 10; /* Below orange strip */
+  padding-left: 0px; /* Offset for orange strip */
 }
 
-.logo {
-    display: flex;
-    align-items: center;
+.navbar-content {
+  display: flex;
+  justify-content: flex-end; /* Change this to align content to right */
+  align-items: center;
+  flex: 1;
+  min-width: 0;
 }
 
 .logo h2 {
-    font-size: 1.25rem; /* Reduced from 1.5rem */
-    font-weight: 600;
-    color: #111827;
+  margin: 0;
+  font-size: 1.5rem;
+  color: #FFCD00;
 }
 
 .nav-links {
-    display: flex;
-    gap: 1.5rem; /* Reduced from 2rem */
-    align-items: center;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap; /* Allow wrapping if content overflows */
+  flex-shrink: 1;
+  justify-content: flex-end;
+  width: 100%;
 }
 
 .nav-links a {
-    text-decoration: none;
-    color: #4b5563;
-    font-weight: 500;
-    padding: 0.375rem 0.5rem; /* Reduced from 0.5rem */
-    border-radius: 0.375rem;
-    transition: all 0.2s ease-in-out;
-    font-size: 0.9375rem; /* Slightly smaller font */
+  text-decoration: none;
+  color: #FFCD00;
+  font-size: 1rem;
+  transition: color 0.2s;
+  white-space: nowrap; /* Prevent text wrapping within links */
 }
 
 .nav-links a:hover {
-    color: #111827;
-    background-color: #f3f4f6;
+  color: #FFE066;
 }
 
-.nav-links a[aria-current="page"] {
-    color: #111827;
-    font-weight: 600;
+.nav-links a.active {
+  color: #FFE066;
+  font-weight: bold;
+}
+
+/* Style for the ConnectButton within nav-links */
+.nav-links .connect-button {
+  padding: 0.5rem 1rem;
+  background-color: #FF7E1C; /* Matches orange strip */
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 1rem;
+  white-space: nowrap; /* Prevent text wrapping */
+  flex-shrink: 0;
+}
+
+.nav-links .connect-button:hover {
+  background-color: #E56F17;
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    padding: 1rem;
+    padding-left: 40px; /* Adjust for mobile strip width */
+  }
+  .nav-links {
+    gap: 1rem;
+    max-width: calc(100% - 40px);
+  }
+  .nav-links a {
+    font-size: 0.9rem;
+  }
+  .nav-links .connect-button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
 }

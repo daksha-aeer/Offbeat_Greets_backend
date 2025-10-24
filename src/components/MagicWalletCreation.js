@@ -129,37 +129,36 @@ export default function MagicWalletCreation({ onWalletCreated, onCancel }) {
       <div className="text-center p-8 bg-white rounded-xl shadow-lg max-w-md mx-auto border border-gray-100">
         <h3 className="text-xl font-semibold mb-6 text-gray-900">Create Your NFT Wallet</h3>
         <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="relative">
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
-            className="w-full px-4 py-3 text-gray-900 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 hover:shadow-lg transition-shadow duration-200"
-            disabled={status === 'authenticating'}
-            required
-          />
-        </div>
+          <div className="relative">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your email"
+              className="w-full px-4 py-3 text-gray-900 border border-gray-100 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 hover:shadow-lg transition-shadow duration-200"
+              disabled={status === 'authenticating'}
+              required
+            />
+          </div>
 
-        <div className="flex gap-4 justify-center">
-          <button
-            type="submit"
-            disabled={status === 'authenticating'}
-            className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-md shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:bg-blue-400 disabled:cursor-not-allowed transition-colors duration-200"
-          >
-            {status === 'authenticating' ? 'Creating Wallet...' : 'Create Wallet'}
-          </button>
-          <button
-            type="button"
-            onClick={handleCancel}
-            className="px-6 py-3 border border-gray-300 text-gray-700 rounded-md shadow-sm hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors duration-200"
-          >
-            Cancel
-          </button>
-        </div>
-
+          <div className="flex gap-10 justify-center">
+            <button
+              type="submit"
+              disabled={status === 'authenticating'}
+              className="px-6 py-3 bg-[#08514A] text-[#FF7E1C] font-semibold rounded-md shadow-md hover:bg-[#08514A]/90 focus:outline-none focus:ring-2 focus:ring-[#08514A] focus:ring-offset-2 disabled:bg-[#08514A]/60 disabled:cursor-not-allowed transition-colors duration-200"
+            >
+              {status === 'authenticating' ? 'Creating Wallet...' : 'Create Wallet'}
+            </button>
+            <button
+              type="button"
+              onClick={handleCancel}
+              className="px-6 py-3 bg-[#08514A] text-[#FF7E1C] rounded-md shadow-sm hover:bg-[#08514A]/90 focus:outline-none focus:ring-2 focus:ring-[#08514A] focus:ring-offset-2 transition-colors duration-200"
+            >
+              Cancel
+            </button>
+          </div>
         </form>
-        
+
         {status === 'authenticating' && (
           <div className="mt-6">
             <div className="animate-pulse flex items-center justify-center space-x-2">

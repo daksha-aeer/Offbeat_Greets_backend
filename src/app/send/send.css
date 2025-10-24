@@ -1,0 +1,22 @@
+.send-page {
+  background-color: #9CE8BA !important;
+  min-height: 100vh;
+  margin: 0;
+  width: 100%;
+  padding-top: 5rem; /* Clear navbar */
+  position: relative; /* Establish positioning context */
+  left: 0; /* Align to the left edge */
+  right: 0; /* Align to the right edge */
+  overflow-x: hidden; /* Prevent horizontal overflow */
+}
+
+.container {
+  max-width: 1200px; /* Match your design's max-width */
+  margin: 0 auto; /* Center the container */
+  padding: 0; /* Reduce padding to minimize white space */
+  width: 100%;
+}
+
+.send-title {
+  color: #F94001;
+}

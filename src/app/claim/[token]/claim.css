@@ -1,8 +1,15 @@
 /* src/app/claim/[token]/claim.css */
 
+.claim-page-background {
+    background-color: #9CE8BA;
+    min-height: 100vh; /* Ensures it fills at least the full screen height */
+    width: 100%;
+    padding: 1.5rem; /* Moves the padding from claim-container to here */
+    box-sizing: border-box; /* Good practice when using padding */
+}
+
 .claim-container {
-    padding: 1.5rem;
-    max-width: 1200px;
+    max-width: 800px;
     margin: 0 auto;
     text-align: center;
 }
@@ -20,7 +27,7 @@
 .claim-title {
     font-size: 1.5rem;
     font-weight: 600;
-    color: #111827;
+    color: #FF7E1C;
     margin-bottom: 1.5rem;
 }
 
@@ -42,14 +49,14 @@
 }
 
 .nft-content {
-    padding: 0.75rem;
+    padding: 0;
 }
 
 .nft-title {
     font-size: 1.1rem;
     font-weight: 600;
     margin-bottom: 0.5rem;
-    color: #111827;
+    color: #FF7E1C;
 }
 
 .nft-description {
@@ -62,7 +69,7 @@
 .claim-button {
     width: 100%;
     padding: 0.75rem;
-    background: #3b82f6;
+    background: #08514A;
     color: white;
     border: none;
     border-radius: 8px;
@@ -73,7 +80,7 @@
 }
 
 .claim-button:hover {
-    background: #2563eb;
+    background: #08514A;
 }
 
 .status-message {

@@ -1,9 +1,8 @@
-//  Root layout (applies to all pages)
 // src/app/layout.js
 import localFont from "next/font/local";
 import Navbar from "./components/navbar/navbar";
-import NFTDisplay from "./components/NFTDisplay/NFTDisplay"
 import { WalletProvider } from './providers/WalletProvider';
+import './globals.css';
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -25,10 +24,13 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <WalletProvider>
-          <Navbar />
-          <main>
-            {children}
-          </main>
+          <div className="layout-container">
+            <div className="orange-strip"></div>
+            <Navbar />
+            <main className="main-content">
+              {children}
+            </main>
+          </div>
         </WalletProvider>
       </body>
     </html>

@@ -91,11 +91,6 @@ export default function ClaimPage() {
   };
 
 
-
-
-
-  
-
   const renderContent = () => {
     switch (claimStatus) {
       case "loading":
@@ -170,8 +165,11 @@ export default function ClaimPage() {
   };
 
   return (
-    <div className="claim-container">
-      {renderContent()}
+    <div className="claim-page-background">
+      <div className="claim-container">
+        {renderContent()}
+      </div>
     </div>
+    
   );
 }

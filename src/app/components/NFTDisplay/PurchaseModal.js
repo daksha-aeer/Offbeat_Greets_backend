@@ -1,29 +1,29 @@
-// src/app/components/NFTDisplay/PurchaseModal.js
-
 "use client";
-import { useAccount, useWalletClient } from 'wagmi';
-import { useState, useMemo } from 'react';
-import { parseEther } from 'viem';
-import { customAlphabet } from 'nanoid';
-import { ethers } from 'ethers';
+import { useAccount, useWalletClient } from "wagmi";
+import { useState, useMemo } from "react";
+import { parseEther } from "viem";
+import { customAlphabet } from "nanoid";
+import { ethers } from "ethers";
 
-const generateToken = customAlphabet('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', 10);
-
+const generateToken = customAlphabet(
+  "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+  10
+);
 
 export default function PurchaseModal({ nft, onClose }) {
   const { address: senderAddress } = useAccount();
   const { data: walletClient } = useWalletClient();
   const [receiverEmail, setReceiverEmail] = useState("");
-  const [note, setNote] = useState("")
-  const [sender, setSender] = useState("")
+  const [note, setNote] = useState("");
+  const [sender, setSender] = useState("");
   const [giftAmount, setGiftAmount] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const priceMap = useMemo(() => ({
-    1: '0.00012',
-    2: '0.00012',
-    3: '0.00012',
+    1: "0.00012",
+    2: "0.00012",
+    3: "0.00012",
   }), []);
 
   const paymentReceiver = process.env.NEXT_PUBLIC_PAYMENT_RECEIVER_ADDRESS;
@@ -47,7 +47,7 @@ export default function PurchaseModal({ nft, onClose }) {
         throw new Error("Unknown NFT price");
       }
 
-      const uniqueToken = generateToken(); // Generate uniqueToken here
+      const uniqueToken = generateToken();
       let giftTxHash = null;
 
       if (giftAmount && parseFloat(giftAmount) > 0) {
@@ -55,8 +55,9 @@ export default function PurchaseModal({ nft, onClose }) {
           throw new Error("Gift contract address not configured");
         }
 
-        // Prepare calldata for deposit(uniqueToken)
-        const iface = new ethers.Interface(["function deposit(string calldata purchaseId) external payable"]);
+        const iface = new ethers.Interface([
+          "function deposit(string calldata purchaseId) external payable",
+        ]);
         const data = iface.encodeFunctionData("deposit", [uniqueToken]);
 
         giftTxHash = await walletClient.sendTransaction({
@@ -67,7 +68,6 @@ export default function PurchaseModal({ nft, onClose }) {
         });
       }
 
-      // Send MATIC payment
       const txHash = await walletClient.sendTransaction({
         to: paymentReceiver,
         value: parseEther(valueStr),
@@ -84,9 +84,9 @@ export default function PurchaseModal({ nft, onClose }) {
           sender,
           nftId: nft.id,
           txHash,
-          uniqueToken, // New
-          giftTxHash, // New
-          giftAmount: giftAmount || "0", // New
+          uniqueToken,
+          giftTxHash,
+          giftAmount: giftAmount || "0",
         }),
       });
 
@@ -95,7 +95,6 @@ export default function PurchaseModal({ nft, onClose }) {
         throw new Error(errorData.message || "Failed to save purchase data");
       }
 
-      // Store the response data
       const purchaseData = await purchaseResponse.json();
       const { claimUrl } = purchaseData;
 
@@ -113,7 +112,6 @@ export default function PurchaseModal({ nft, onClose }) {
         throw new Error(emailErrorData.message || "Failed to send confirmation email");
       }
 
-      // Close modal on success
       onClose();
     } catch (error) {
       console.error("Purchase failed:", error);
@@ -134,32 +132,30 @@ export default function PurchaseModal({ nft, onClose }) {
         </div>
 
         {error && (
-          <div className="error-message text-red-500 mb-4">
-            {error}
-          </div>
+          <div className="error-message text-red-500 mb-4">{error}</div>
         )}
 
-        <div className="modal-actions">
+        <div className="modal-actions space-y-2">
           <input
             type="email"
             placeholder="Receiver's Email"
             value={receiverEmail}
             onChange={(e) => setReceiverEmail(e.target.value)}
-            className="email-input"
+            className="email-input w-full p-2 border border-gray-300 rounded-md"
           />
           <input
             type="text"
             placeholder="From"
             value={sender}
             onChange={(e) => setSender(e.target.value)}
-            className="sender-input"
+            className="sender-input w-full p-2 border border-gray-300 rounded-md"
           />
           <input
             type="text"
             placeholder="Note"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            className="note-input"
+            className="note-input w-full p-2 border border-gray-300 rounded-md"
           />
           <input
             type="number"
@@ -168,13 +164,17 @@ export default function PurchaseModal({ nft, onClose }) {
             placeholder="Optional Gift ETH (e.g., 0.001)"
             value={giftAmount}
             onChange={(e) => setGiftAmount(e.target.value)}
-            className="gift-input"
+            className="gift-input w-full p-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#08514A] focus:border-transparent"
           />
-          <button className="cancel-button" onClick={onClose} disabled={loading}>
+          <button
+            className="cancel-button w-full p-2 border border-gray-300 rounded-md"
+            onClick={onClose}
+            disabled={loading}
+          >
             Cancel
           </button>
           <button
-            className="confirm-button"
+            className="confirm-button w-full p-2 bg-[#3b82f6] text-white rounded-md disabled:bg-gray-400"
             onClick={handleConfirmPurchase}
             disabled={loading || !receiverEmail}
           >

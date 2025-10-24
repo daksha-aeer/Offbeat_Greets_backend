@@ -1,42 +1,77 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
+/* src/app/globals.css */
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  font-family: var(--font-geist-sans), sans-serif;
+  min-height: 100vh;
+  background-color: transparent;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+html {
+  height: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  width: 100%;
+  background-color: transparent;
+}
+
+.orange-strip {
+  width: 80px;
+  background-color: #FF7E1C;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20; /* Above navbar (z-index: 10) */
+}
+
+.orange-strip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 100% 0, transparent 20px, #FF7E1C 21px);
+  border-radius: 0 0 100% 0; /* Creates a curved effect */
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 80px;
+  padding: 0; /* Add top padding to clear navbar */
+  background-color: transparent;
+}
+
+@media (max-width: 1024px) {
+  .orange-strip {
+    width: 60px;
   }
+  .main-content {
+    margin-left: 60px;
+    
+  }
+}
+
+@media (max-width: 640px) {
+  .orange-strip {
+    width: 40px;
+  }
+  .main-content {
+    margin-left: 40px;
+    padding: 1rem;
+  }
+}
+
+.send-page {
+  background-color: #9CE8BA !important; /* Already in send.css, but ensure it’s applied */
+  min-height: 100vh;
+  padding-top: 5rem;
+  margin: 0;
+  width: 100%;
+  overflow-x: hidden;
 }

@@ -1,5 +1,4 @@
 // src/app/components/navbar/ConnectButton.js
-
 "use client";
 
 import { ConnectKitButton } from "connectkit";
@@ -10,7 +9,7 @@ export default function ConnectButton() {
     <ConnectKitButton.Custom>
       {({ isConnected, show, truncatedAddress, ensName }) => (
         <button className="connect-button" onClick={show}>
-          {isConnected ? ensName ?? truncatedAddress : "Connect Wallet"}
+          {isConnected ? ensName ?? truncatedAddress : "Connect Your Wallet"}
         </button>
       )}
     </ConnectKitButton.Custom>
